@@ -7,7 +7,7 @@
 
 A JPA embeddable type for storing temporal values with nanosecond precision across different databases.
 
-## 🚀 Why This Library?
+## Why This Library?
 
 JPA/Hibernate has inconsistent handling of temporal types across different database systems:
 
@@ -24,7 +24,7 @@ This library solves these problems by:
 - ✅ **Type safety** with proper conversions
 - ✅ **Database-agnostic** storage using primitive types
 
-## 📦 Installation
+## Installation
 
 Add the dependency to your `pom.xml`:
 
@@ -110,7 +110,7 @@ String formatted = timestamp.convert((seconds, nanos) ->
 ### JPQL Query Support
 
 ```java
-// ✅ All these JPQL queries work perfectly
+// All these JPQL queries work perfectly
 @Query("SELECT e FROM Event e WHERE e.timestamp.seconds > :seconds")
 List<Event> findByTimestampSecondsGreaterThan(@Param("seconds") long seconds);
 
@@ -123,7 +123,7 @@ List<Event> findAllOrderByTimestampDesc();
 @Query("SELECT e FROM Event e WHERE e.duration.seconds > 0")
 List<Event> findByPositiveDuration();
 
-// ✅ Method query generation also works
+// Method query generation also works
 List<Event> findByTimestampSeconds(long seconds);
 List<Event> findByDurationSecondsGreaterThan(long seconds);
 ```
@@ -144,7 +144,7 @@ int comparison = t1.compareTo(t2);
 boolean isEqual = t1.equals(t2);
 ```
 
-## 🏗️ Architecture
+## Architecture
 
 The library stores temporal values as two primitive components:
 - **`seconds`** (long): The whole seconds component
@@ -156,7 +156,7 @@ This approach ensures:
 - **Performance**: Efficient storage and retrieval
 - **Portability**: Consistent behavior across all JPA providers
 
-## 📚 API Reference
+## API Reference
 
 ### Factory Methods
 
@@ -183,7 +183,7 @@ This approach ensures:
 |--------|-------------|-------------|
 | `isZero()` | `boolean` | Check if value is zero |
 
-## 🧪 Testing
+## Testing
 
 The library includes comprehensive unit tests with >90% code coverage:
 
@@ -198,7 +198,7 @@ mvn clean verify
 mvn test -Dtest=EmbeddableTemporalTest
 ```
 
-## 🔒 Security
+## Security
 
 This library has no external dependencies beyond the Jakarta Persistence API and includes:
 
@@ -206,13 +206,13 @@ This library has no external dependencies beyond the Jakarta Persistence API and
 - **Code Coverage**: 90%+ test coverage requirement
 - **Static Analysis**: Comprehensive code quality checks
 
-## 📋 Requirements
+## Requirements
 
 - **Java**: 17 or higher
 - **JPA Provider**: Hibernate 5.4+, EclipseLink 2.7+, or any JPA 2.2+ compatible provider
 - **Database**: Any database supporting BIGINT and INTEGER types
 
-## 🤝 Contributing
+## Contributing
 
 We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
 
@@ -230,21 +230,21 @@ mvn clean verify
 mvn clean install
 ```
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - Inspired by frustration: JDK supporting nanosecond precision while the RDBMS-s "under" ORM/JPA being "Russian roulette"
 - It is a PoC, no harm intended
 
-## 📞 Support
+## Support
 
 Depends on adoption...
 
-- 📖 [Documentation](https://github.com/baalintnagy/jpa-nano-temporal/wiki)
-- 🐛 [Issue Tracker](https://github.com/baalintnagy/jpa-nano-temporal/issues)
-- 💬 [Discussions](https://github.com/baalintnagy/jpa-nano-temporal/discussions)
+- [Documentation](https://github.com/baalintnagy/jpa-nano-temporal/wiki)
+- [Issue Tracker](https://github.com/baalintnagy/jpa-nano-temporal/issues)
+- [Discussions](https://github.com/baalintnagy/jpa-nano-temporal/discussions)
 
 ---
