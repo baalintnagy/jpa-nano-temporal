@@ -52,7 +52,7 @@ class EmbeddableTemporalTest {
         @DisplayName("Should create instance with zero values")
         void shouldCreateInstanceWithZeroValues() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(ZERO_SECONDS, ZERO_NANOS);
-            
+
             assertThat(temporal.getSeconds()).isZero();
             assertThat(temporal.getNanos()).isZero();
             assertThat(temporal.isZero()).isTrue();
@@ -62,7 +62,7 @@ class EmbeddableTemporalTest {
         @DisplayName("Should create instance with positive values")
         void shouldCreateInstanceWithPositiveValues() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(HUNDRED_SECONDS, FIVE_HUNDRED_MILLION_NANOS);
-            
+
             assertThat(temporal.getSeconds()).isEqualTo(HUNDRED_SECONDS);
             assertThat(temporal.getNanos()).isEqualTo(FIVE_HUNDRED_MILLION_NANOS);
         }
@@ -71,7 +71,7 @@ class EmbeddableTemporalTest {
         @DisplayName("Should normalize nanoseconds greater than one second")
         void shouldNormalizeNanosecondsGreaterThanOneSecond() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(HUNDRED_SECONDS, ONE_AND_HALF_BILLION_NANOS);
-            
+
             assertThat(temporal.getSeconds()).isEqualTo(101L);
             assertThat(temporal.getNanos()).isEqualTo(FIVE_HUNDRED_MILLION_NANOS);
         }
@@ -80,7 +80,7 @@ class EmbeddableTemporalTest {
         @DisplayName("Should normalize negative nanoseconds")
         void shouldNormalizeNegativeNanoseconds() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(HUNDRED_SECONDS, -FIVE_HUNDRED_MILLION_NANOS);
-            
+
             assertThat(temporal.getSeconds()).isEqualTo(99L);
             assertThat(temporal.getNanos()).isEqualTo(FIVE_HUNDRED_MILLION_NANOS);
         }
@@ -89,7 +89,7 @@ class EmbeddableTemporalTest {
         @DisplayName("Should normalize large negative nanoseconds")
         void shouldNormalizeLargeNegativeNanoseconds() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(HUNDRED_SECONDS, -ONE_AND_HALF_BILLION_NANOS);
-            
+
             assertThat(temporal.getSeconds()).isEqualTo(98L);
             assertThat(temporal.getNanos()).isEqualTo(FIVE_HUNDRED_MILLION_NANOS);
         }
@@ -99,7 +99,7 @@ class EmbeddableTemporalTest {
         @DisplayName("Should normalize various nanosecond values")
         void shouldNormalizeVariousNanosecondValues(NormalizationTestCase testCase) {
             EmbeddableTemporal temporal = new EmbeddableTemporal(testCase.inputSeconds(), testCase.inputNanos());
-            
+
             assertThat(temporal.getSeconds()).isEqualTo(testCase.expectedSeconds());
             assertThat(temporal.getNanos()).isEqualTo(testCase.expectedNanos());
         }
@@ -115,7 +115,7 @@ class EmbeddableTemporalTest {
         void shouldCreateFromInstant() {
             Instant instant = STANDARD_INSTANT;
             EmbeddableTemporal temporal = EmbeddableTemporal.from(instant);
-            
+
             assertThat(temporal.getSeconds()).isEqualTo(STANDARD_SECONDS);
             assertThat(temporal.getNanos()).isEqualTo(STANDARD_NANOS);
         }
@@ -125,7 +125,7 @@ class EmbeddableTemporalTest {
         void shouldCreateFromDuration() {
             Duration duration = ALT_DURATION;
             EmbeddableTemporal temporal = EmbeddableTemporal.from(duration);
-            
+
             assertThat(temporal.getSeconds()).isEqualTo(ALT_SECONDS);
             assertThat(temporal.getNanos()).isEqualTo(ALT_NANOS);
         }
@@ -156,7 +156,7 @@ class EmbeddableTemporalTest {
         void shouldConvertToInstant() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(STANDARD_SECONDS, STANDARD_NANOS);
             Instant instant = temporal.toInstant();
-            
+
             assertThat(instant.getEpochSecond()).isEqualTo(STANDARD_SECONDS);
             assertThat(instant.getNano()).isEqualTo(STANDARD_NANOS);
         }
@@ -166,7 +166,7 @@ class EmbeddableTemporalTest {
         void shouldConvertToDuration() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(ALT_SECONDS, ALT_NANOS);
             Duration duration = temporal.toDuration();
-            
+
             assertThat(duration.getSeconds()).isEqualTo(ALT_SECONDS);
             assertThat(duration.getNano()).isEqualTo(ALT_NANOS);
         }
@@ -176,7 +176,7 @@ class EmbeddableTemporalTest {
         void shouldConvertToLocalDateTime() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(STANDARD_SECONDS, STANDARD_NANOS);
             LocalDateTime localDateTime = temporal.toLocalDateTime();
-            
+
             assertThat(localDateTime.toEpochSecond(java.time.ZoneOffset.UTC)).isEqualTo(STANDARD_SECONDS);
             assertThat(localDateTime.getNano()).isEqualTo(STANDARD_NANOS);
         }
@@ -186,7 +186,7 @@ class EmbeddableTemporalTest {
         void shouldConvertToZonedDateTime() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(STANDARD_SECONDS, STANDARD_NANOS);
             ZonedDateTime zonedDateTime = temporal.toZonedDateTime();
-            
+
             assertThat(zonedDateTime.toEpochSecond()).isEqualTo(STANDARD_SECONDS);
             assertThat(zonedDateTime.getNano()).isEqualTo(STANDARD_NANOS);
             assertThat(zonedDateTime.getZone()).isEqualTo(java.time.ZoneOffset.UTC);
@@ -197,7 +197,7 @@ class EmbeddableTemporalTest {
         void shouldConvertToOffsetDateTime() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(STANDARD_SECONDS, STANDARD_NANOS);
             OffsetDateTime offsetDateTime = temporal.toOffsetDateTime();
-            
+
             assertThat(offsetDateTime.toEpochSecond()).isEqualTo(STANDARD_SECONDS);
             assertThat(offsetDateTime.getNano()).isEqualTo(STANDARD_NANOS);
             assertThat(offsetDateTime.getOffset()).isEqualTo(java.time.ZoneOffset.UTC);
@@ -207,10 +207,10 @@ class EmbeddableTemporalTest {
         @DisplayName("Should convert using custom converter")
         void shouldConvertUsingCustomConverter() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(HUNDRED_SECONDS, FIVE_HUNDRED_MILLION_NANOS);
-            
-            String result = temporal.convert((seconds, nanos) -> 
+
+            String result = temporal.convert((seconds, nanos) ->
                 "%d seconds and %d nanoseconds".formatted(HUNDRED_SECONDS, FIVE_HUNDRED_MILLION_NANOS));
-            
+
             assertThat(result).isEqualTo("100 seconds and 500000000 nanoseconds");
         }
 
@@ -219,7 +219,7 @@ class EmbeddableTemporalTest {
         void shouldConvertToLocalTime() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(HUNDRED_SECONDS, FIVE_HUNDRED_MILLION_NANOS);
             LocalTime localTime = temporal.toLocalTime();
-            
+
             // 100 seconds = 1 minute, 40 seconds
             assertThat(localTime.getHour()).isEqualTo(0);
             assertThat(localTime.getMinute()).isEqualTo(1);
@@ -232,7 +232,7 @@ class EmbeddableTemporalTest {
         void shouldConvertToLocalTimeWithZeroValues() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(ZERO_SECONDS, ZERO_NANOS);
             LocalTime localTime = temporal.toLocalTime();
-            
+
             assertThat(localTime).isEqualTo(LocalTime.MIDNIGHT);
         }
 
@@ -241,7 +241,7 @@ class EmbeddableTemporalTest {
         void shouldConvertToLocalTimeWithNegativeSeconds() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(-1L, ZERO_NANOS); // 23:59:59 previous day
             LocalTime localTime = temporal.toLocalTime();
-            
+
             assertThat(localTime.getHour()).isEqualTo(23);
             assertThat(localTime.getMinute()).isEqualTo(59);
             assertThat(localTime.getSecond()).isEqualTo(59);
@@ -253,7 +253,7 @@ class EmbeddableTemporalTest {
         void shouldConvertToLocalTimeWrappingAroundDay() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(86_401L, ZERO_NANOS); // 00:00:01 next day
             LocalTime localTime = temporal.toLocalTime();
-            
+
             assertThat(localTime.getHour()).isEqualTo(0);
             assertThat(localTime.getMinute()).isEqualTo(0);
             assertThat(localTime.getSecond()).isEqualTo(1);
@@ -264,7 +264,7 @@ class EmbeddableTemporalTest {
         @DisplayName("Should throw exception when using null converter")
         void shouldThrowExceptionWhenUsingNullConverter() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(HUNDRED_SECONDS, FIVE_HUNDRED_MILLION_NANOS);
-            
+
             assertThatThrownBy(() -> temporal.convert(null))
                 .isInstanceOf(NullPointerException.class)
                 .hasMessage("Converter cannot be null");
@@ -280,7 +280,7 @@ class EmbeddableTemporalTest {
         void shouldCompareEqualInstances() {
             EmbeddableTemporal temporal1 = new EmbeddableTemporal(HUNDRED_SECONDS, FIVE_HUNDRED_MILLION_NANOS);
             EmbeddableTemporal temporal2 = new EmbeddableTemporal(HUNDRED_SECONDS, FIVE_HUNDRED_MILLION_NANOS);
-            
+
             assertThat(temporal1.compareTo(temporal2)).isZero();
             assertThat(temporal1).isEqualTo(temporal2);
             assertThat(temporal1.hashCode()).isEqualTo(temporal2.hashCode());
@@ -291,7 +291,7 @@ class EmbeddableTemporalTest {
         void shouldCompareInstancesWithDifferentSeconds() {
             EmbeddableTemporal temporal1 = new EmbeddableTemporal(HUNDRED_SECONDS, FIVE_HUNDRED_MILLION_NANOS);
             EmbeddableTemporal temporal2 = new EmbeddableTemporal(HUNDRED_SECONDS + ONE_SECONDS, FIVE_HUNDRED_MILLION_NANOS);
-            
+
             assertThat(temporal1.compareTo(temporal2)).isNegative();
             assertThat(temporal2.compareTo(temporal1)).isPositive();
         }
@@ -301,7 +301,7 @@ class EmbeddableTemporalTest {
         void shouldCompareInstancesWithDifferentNanoseconds() {
             EmbeddableTemporal temporal1 = new EmbeddableTemporal(HUNDRED_SECONDS, FOUR_HUNDRED_MILLION_NANOS);
             EmbeddableTemporal temporal2 = new EmbeddableTemporal(HUNDRED_SECONDS, FIVE_HUNDRED_MILLION_NANOS);
-            
+
             assertThat(temporal1.compareTo(temporal2)).isNegative();
             assertThat(temporal2.compareTo(temporal1)).isPositive();
         }
@@ -310,7 +310,7 @@ class EmbeddableTemporalTest {
         @DisplayName("Should not equal null")
         void shouldNotEqualNull() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(HUNDRED_SECONDS, FIVE_HUNDRED_MILLION_NANOS);
-            
+
             assertThat(temporal).isNotEqualTo(null);
         }
 
@@ -318,7 +318,7 @@ class EmbeddableTemporalTest {
         @DisplayName("Should not equal different class")
         void shouldNotEqualDifferentClass() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(HUNDRED_SECONDS, FIVE_HUNDRED_MILLION_NANOS);
-            
+
             assertThat(temporal).isNotEqualTo("not a temporal");
         }
     }
@@ -333,7 +333,7 @@ class EmbeddableTemporalTest {
             EmbeddableTemporal zero = new EmbeddableTemporal(ZERO_SECONDS, ZERO_NANOS);
             EmbeddableTemporal positive = new EmbeddableTemporal(ONE_SECONDS, ZERO_NANOS);
             EmbeddableTemporal negative = new EmbeddableTemporal(-ONE_SECONDS, ZERO_NANOS);
-            
+
             assertThat(zero.isZero()).isTrue();
             assertThat(positive.isZero()).isFalse();
             assertThat(negative.isZero()).isFalse();
@@ -349,12 +349,12 @@ class EmbeddableTemporalTest {
         @DisplayName("Should set seconds and normalize")
         void shouldSetSecondsAndNormalize() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(HUNDRED_SECONDS, ONE_AND_HALF_BILLION_NANOS);
-            
+
             assertThat(temporal.getSeconds()).isEqualTo(101L);
             assertThat(temporal.getNanos()).isEqualTo(FIVE_HUNDRED_MILLION_NANOS);
-            
+
             temporal.setSeconds(200L);
-            
+
             assertThat(temporal.getSeconds()).isEqualTo(200L);
             assertThat(temporal.getNanos()).isEqualTo(FIVE_HUNDRED_MILLION_NANOS);
         }
@@ -363,9 +363,9 @@ class EmbeddableTemporalTest {
         @DisplayName("Should set nanoseconds and normalize")
         void shouldSetNanosecondsAndNormalize() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(HUNDRED_SECONDS, FIVE_HUNDRED_MILLION_NANOS);
-            
+
             temporal.setNanos(ONE_AND_HALF_BILLION_NANOS);
-            
+
             assertThat(temporal.getSeconds()).isEqualTo(101L);
             assertThat(temporal.getNanos()).isEqualTo(FIVE_HUNDRED_MILLION_NANOS);
         }
@@ -379,9 +379,9 @@ class EmbeddableTemporalTest {
         @DisplayName("Should generate correct string representation")
         void shouldGenerateCorrectStringRepresentation() {
             EmbeddableTemporal temporal = new EmbeddableTemporal(123L, 456_789_000);
-            
+
             String result = temporal.toString();
-            
+
             assertThat(result).isEqualTo("EmbeddableTemporal{seconds=123, nanos=456789000}");
         }
     }
@@ -397,14 +397,14 @@ class EmbeddableTemporalTest {
             // Instant -> EmbeddableTemporal -> Instant
             EmbeddableTemporal temporal = EmbeddableTemporal.from(instant);
             Instant roundTripInstant = temporal.toInstant();
-            
+
             assertThat(roundTripInstant).isEqualTo(instant);
-            
+
             // Duration -> EmbeddableTemporal -> Duration
             Duration duration = ofSeconds(instant.getEpochSecond(), instant.getNano());
             EmbeddableTemporal temporalFromDuration = EmbeddableTemporal.from(duration);
             Duration roundTripDuration = temporalFromDuration.toDuration();
-            
+
             assertThat(roundTripDuration).isEqualTo(duration);
         }
     }

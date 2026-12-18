@@ -32,7 +32,7 @@ import jakarta.persistence.Embeddable;
  * </ul>
  * <p>
  * Example usage in an entity:
- * 
+ *
  * @author baalintnagy
  * @since 0.9.0
  */
@@ -68,7 +68,7 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
     /**
      * Constructs an EmbeddableTemporal with the specified seconds and nanoseconds.
      * The values will be normalized to ensure nanos is in the range 0..999,999,999.
-     * 
+     *
      * @param seconds the seconds component
      * @param nanos the nanoseconds component
      */
@@ -80,7 +80,7 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
 
     /**
      * Gets the seconds component of this temporal value.
-     * 
+     *
      * @return the seconds component
      */
     @Column(name = "seconds", nullable = false)
@@ -91,7 +91,7 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
     /**
      * Sets the seconds component of this temporal value.
      * The internal representation will be normalized after setting.
-     * 
+     *
      * @param seconds the seconds component to set
      */
     public void setSeconds(long seconds) {
@@ -101,7 +101,7 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
 
     /**
      * Gets the nanoseconds component of this temporal value.
-     * 
+     *
      * @return the nanoseconds component (always 0..999,999,999)
      */
     @Column(name = "nanos", nullable = false)
@@ -112,7 +112,7 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
     /**
      * Sets the nanoseconds component of this temporal value.
      * The internal representation will be normalized after setting.
-     * 
+     *
      * @param nanos the nanoseconds component to set
      */
     public void setNanos(int nanos) {
@@ -122,14 +122,14 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
 
     /**
      * Functional interface for converting seconds and nanoseconds to a target temporal type.
-     * 
+     *
      * @param <T> the target temporal type
      */
     @FunctionalInterface
     public interface TemporalConverter<T> {
         /**
          * Converts seconds and nanoseconds to the target temporal type.
-         * 
+         *
          * @param seconds the seconds component
          * @param nanos the nanoseconds component
          * @return the converted temporal value
@@ -139,7 +139,7 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
 
     /**
      * Converts this temporal value to any temporal type using the provided converter.
-     * 
+     *
      * @param <T> the target temporal type
      * @param converter the converter function
      * @return the converted temporal value
@@ -158,7 +158,7 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
         if (nanos >= 0 && nanos < NANOS_PER_SECOND) {
             return;
         }
-        
+
         if (nanos >= NANOS_PER_SECOND) {
             // Positive overflow: add extra seconds
             long carry = nanos / NANOS_PER_SECOND;
@@ -182,8 +182,12 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
         EmbeddableTemporal that = (EmbeddableTemporal) obj;
         return seconds == that.seconds && nanos == that.nanos;
     }
@@ -202,7 +206,7 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
 
     /**
      * Creates an EmbeddableTemporal from an {@link Instant}.
-     * 
+     *
      * @param instant the instant to convert
      * @return the EmbeddableTemporal representation
      * @throws NullPointerException if instant is null
@@ -214,7 +218,7 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
 
     /**
      * Creates an EmbeddableTemporal from a {@link Duration}.
-     * 
+     *
      * @param duration the duration to convert
      * @return the EmbeddableTemporal representation
      * @throws NullPointerException if duration is null
@@ -228,7 +232,7 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
 
     /**
      * Converts this EmbeddableTemporal to an {@link Instant}.
-     * 
+     *
      * @return the Instant representation
      */
     public Instant toInstant() {
@@ -237,7 +241,7 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
 
     /**
      * Converts this EmbeddableTemporal to a {@link Duration}.
-     * 
+     *
      * @return the Duration representation
      */
     public Duration toDuration() {
@@ -246,7 +250,7 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
 
     /**
      * Converts this EmbeddableTemporal to a {@link LocalDateTime} using the system default timezone.
-     * 
+     *
      * @return the LocalDateTime representation
      */
     public LocalDateTime toLocalDateTime() {
@@ -255,7 +259,7 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
 
     /**
      * Converts this EmbeddableTemporal to a {@link ZonedDateTime} using UTC timezone.
-     * 
+     *
      * @return the ZonedDateTime representation
      */
     public ZonedDateTime toZonedDateTime() {
@@ -264,7 +268,7 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
 
     /**
      * Converts this EmbeddableTemporal to an {@link OffsetDateTime} using UTC offset.
-     * 
+     *
      * @return the OffsetDateTime representation
      */
     public OffsetDateTime toOffsetDateTime() {
@@ -273,7 +277,7 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
 
     /**
      * Converts this EmbeddableTemporal to a {@link LocalTime} using the total temporal value.
-     * 
+     *
      * @return the LocalTime representation
      */
     public LocalTime toLocalTime() {
@@ -286,7 +290,7 @@ public class EmbeddableTemporal implements Comparable<EmbeddableTemporal>, Seria
 
     /**
      * Returns true if this temporal value represents zero (both seconds and nanos are zero).
-     * 
+     *
      * @return true if this temporal value is zero
      */
     public boolean isZero() {

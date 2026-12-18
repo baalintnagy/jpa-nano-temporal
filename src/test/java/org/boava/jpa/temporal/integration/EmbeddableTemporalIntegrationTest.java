@@ -50,11 +50,11 @@ class EmbeddableTemporalIntegrationTest {
         @DisplayName("Should persist and retrieve Instant with full precision")
         void shouldPersistAndRetrieveInstantWithFullPrecision() {
             Instant originalTimestamp = TestConstants.STANDARD_INSTANT;
-            
+
             TestEntity event = new TestEntity(
-                "Test Event", 
-                "Test Description", 
-                originalTimestamp, 
+                "Test Event",
+                "Test Description",
+                originalTimestamp,
                 Duration.ofHours(2)
             );
 
@@ -93,18 +93,18 @@ class EmbeddableTemporalIntegrationTest {
         @DisplayName("Should maintain precision across multiple operations")
         void shouldMaintainPrecisionAcrossMultipleOperations() {
             Instant highPrecision = ofEpochSecond(TestConstants.ALT_SECONDS, TestConstants.ALT_NANOS);
-            
+
             TestEntity event = new TestEntity(
-                "Precision Test", 
-                "Testing high precision", 
-                highPrecision, 
+                "Precision Test",
+                "Testing high precision",
+                highPrecision,
                 ofSeconds(12345L, 678901234L)
             );
 
             em.getTransaction().begin();
             em.persist(event);
             em.getTransaction().commit();
-            
+
             // Update the entity
             em.getTransaction().begin();
             TestEntity managed = em.find(TestEntity.class, event.getId());
@@ -128,11 +128,11 @@ class EmbeddableTemporalIntegrationTest {
         @DisplayName("Should persist and retrieve Duration with full precision")
         void shouldPersistAndRetrieveDurationWithFullPrecision() {
             Duration originalDuration = TestConstants.ALT_DURATION;
-            
+
             TestEntity event = new TestEntity(
-                "Duration Test", 
-                "Testing duration persistence", 
-                Instant.now(), 
+                "Duration Test",
+                "Testing duration persistence",
+                Instant.now(),
                 originalDuration
             );
 
@@ -169,11 +169,11 @@ class EmbeddableTemporalIntegrationTest {
         @DisplayName("Should handle negative durations")
         void shouldHandleNegativeDurations() {
             Duration negativeDuration = TestConstants.NEGATIVE_DURATION;
-            
+
             TestEntity event = new TestEntity(
-                "Negative Duration Test", 
-                "Testing negative duration", 
-                Instant.now(), 
+                "Negative Duration Test",
+                "Testing negative duration",
+                Instant.now(),
                 negativeDuration
             );
 
@@ -197,23 +197,23 @@ class EmbeddableTemporalIntegrationTest {
         @DisplayName("Should handle multiple entities with different temporal values")
         void shouldHandleMultipleEntitiesWithDifferentTemporalValues() {
             TestEntity entity1 = new TestEntity(
-                "Entity 1", 
-                "First entity", 
-                ofEpochSecond(1000000000L, 100000000L), 
+                "Entity 1",
+                "First entity",
+                ofEpochSecond(1000000000L, 100000000L),
                 Duration.ofHours(1)
             );
-            
+
             TestEntity entity2 = new TestEntity(
-                "Entity 2", 
-                "Second entity", 
-                ofEpochSecond(2000000000L, 200000000L), 
+                "Entity 2",
+                "Second entity",
+                ofEpochSecond(2000000000L, 200000000L),
                 Duration.ofHours(2)
             );
-            
+
             TestEntity entity3 = new TestEntity(
-                "Entity 3", 
-                "Third entity", 
-                ofEpochSecond(3000000000L, 300000000L), 
+                "Entity 3",
+                "Third entity",
+                ofEpochSecond(3000000000L, 300000000L),
                 Duration.ofHours(3)
             );
 
@@ -232,11 +232,11 @@ class EmbeddableTemporalIntegrationTest {
             assertThat(entities.get(0).getName()).isEqualTo("Entity 1");
             assertThat(entities.get(0).getTimestamp().toInstant().getNano()).isEqualTo(HUNDRED_MILLION_NANOS);
             assertThat(entities.get(0).getDuration().toDuration().toHours()).isEqualTo(1);
-            
+
             assertThat(entities.get(1).getName()).isEqualTo("Entity 2");
             assertThat(entities.get(1).getTimestamp().toInstant().getNano()).isEqualTo(2 * HUNDRED_MILLION_NANOS);
             assertThat(entities.get(1).getDuration().toDuration().toHours()).isEqualTo(2);
-            
+
             assertThat(entities.get(2).getName()).isEqualTo("Entity 3");
             assertThat(entities.get(2).getTimestamp().toInstant().getNano()).isEqualTo(3 * HUNDRED_MILLION_NANOS);
             assertThat(entities.get(2).getDuration().toDuration().toHours()).isEqualTo(3);
@@ -251,9 +251,9 @@ class EmbeddableTemporalIntegrationTest {
         @DisplayName("Should handle epoch values")
         void shouldHandleEpochValues() {
             TestEntity event = new TestEntity(
-                "Epoch Test", 
-                "Testing epoch values", 
-                Instant.EPOCH, 
+                "Epoch Test",
+                "Testing epoch values",
+                Instant.EPOCH,
                 Duration.ZERO
             );
 
@@ -275,11 +275,11 @@ class EmbeddableTemporalIntegrationTest {
             // Use values that are within Instant limits but still test high precision
             Instant highPrecision = ofEpochSecond(1000000000L, 999999999L);
             Duration highPrecisionDuration = ofSeconds(1000000000L, 999999999L);
-            
+
             TestEntity event = new TestEntity(
-                "Max Precision Test", 
-                "Testing maximum precision", 
-                highPrecision, 
+                "Max Precision Test",
+                "Testing maximum precision",
+                highPrecision,
                 highPrecisionDuration
             );
 

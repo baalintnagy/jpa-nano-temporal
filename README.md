@@ -55,19 +55,19 @@ public class Event {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    
+
     private String name;
-    
+
     @Embedded
     @AttributeOverride(name = "seconds", column = @Column(name = "event_timestamp_seconds"))
     @AttributeOverride(name = "nanos", column = @Column(name = "event_timestamp_nanos"))
     private EmbeddableTemporal timestamp;
-    
+
     @Embedded
     @AttributeOverride(name = "seconds", column = @Column(name = "duration_seconds"))
     @AttributeOverride(name = "nanos", column = @Column(name = "duration_nanos"))
     private EmbeddableTemporal duration;
-    
+
     // Constructors, getters, setters...
 }
 ```
@@ -94,7 +94,7 @@ import java.time.Duration;
 Instant now = Instant.now();
 EmbeddableTemporal timestamp = EmbeddableTemporal.from(now);
 
-// From Duration  
+// From Duration
 Duration processingTime = Duration.ofMinutes(5);
 EmbeddableTemporal duration = EmbeddableTemporal.from(processingTime);
 
@@ -103,7 +103,7 @@ Instant roundTripInstant = timestamp.toInstant();
 Duration roundTripDuration = duration.toDuration();
 
 // Custom conversions
-String formatted = timestamp.convert((seconds, nanos) -> 
+String formatted = timestamp.convert((seconds, nanos) ->
     String.format("%d.%09d seconds", seconds, nanos));
 ```
 
